@@ -79,7 +79,7 @@ struct TeachSheet: View {
                 return
             }
             if let twin = existing.first(where: { shape in
-                shape.samples.contains { ShapeRecognizer.distance(between: $0, and: path).map { $0 < ShapeRecognizer.threshold } ?? false }
+                shape.drawings.contains { ShapeRecognizer.distance(between: $0, and: path).map { $0 < ShapeRecognizer.threshold } ?? false }
             }) {
                 note = String(localized: "This is too similar to the shape \(twin.title), so Hrana could confuse them. Draw a different one.")
                 return

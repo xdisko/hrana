@@ -224,7 +224,7 @@ final class PadController {
             teach?(path)
             return
         }
-        guard let match = ShapeRecognizer.match(path, in: shapes.map { ($0.id, $0.samples) }),
+        guard let match = ShapeRecognizer.match(path, in: shapes.map { ($0.id, $0.drawings) }),
               let shape = shapes.first(where: { $0.id == match.id }) else {
             hud.show(.noMatch(path))
             hud.finish(after: 0.6)

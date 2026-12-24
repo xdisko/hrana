@@ -156,6 +156,8 @@ public struct ShapeSetting: Codable, Hashable, Identifiable, Sendable {
     public var renamed = false
     public var samples: [[Point]]
     public var action: Action
+    /// What a new drawing is compared with.
+    public var drawings: [[Point]] { SampleShapes.variants(of: samples) }
     public init(name: String, samples: [[Point]], action: Action) {
         self.name = name; self.samples = samples; self.action = action
     }

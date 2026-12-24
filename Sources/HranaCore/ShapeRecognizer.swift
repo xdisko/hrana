@@ -1,7 +1,7 @@
 import Foundation
 
 /// Compares one-stroke drawings by the average gap between matching points.
-/// Size and place on the pad do not matter; rotation does, so a swipe up is not a swipe right.
+/// Size, place on the pad and (except for lines) proportions do not matter; rotation does, so a swipe up is not a swipe right.
 public enum ShapeRecognizer {
     static let samples = 48
     /// Largest average gap, as a fraction of the drawing's size, that still counts as the same shape.
@@ -31,7 +31,12 @@ public enum ShapeRecognizer {
         return distance(a, b)
     }
 
-    struct Normalized { var points: [Point]; var closed: Bool }
+    struct Normalized {
+        var points: [Point]
+        var closed: Bool
+        /// Stretched to a square, because people draw the same shape flat or narrow. Nil for lines.
+        var square: [Point]?
+    }
 
     static func normalize(_ stroke: [Point], trimming: Bool = true) -> Normalized? {
         guard stroke.count >= 2 else { return nil }
@@ -51,11 +56,13 @@ public enum ShapeRecognizer {
            meet < samples - 1, points[meet].distance(to: points[0]) < 0.2 {
             return normalize(points[...meet].map { Point($0.x / PadGeometry.aspect, $0.y) }, trimming: false)
         }
-        return Normalized(points: points, closed: points[0].distance(to: points[samples - 1]) < 0.45)
+        let square = points.map { Point($0.x * size / width, $0.y * size / height) }
+        return Normalized(points: points, closed: points[0].distance(to: points[samples - 1]) < 0.45, square: square)
     }
 
     static func distance(_ a: Normalized, _ b: Normalized) -> Double {
-        let plain = gap(a.points, b.points)
+        var plain = gap(a.points, b.points)
+        if let a = a.square, let b = b.square { plain = min(plain, gap(a, b)) }
         guard a.closed, b.closed else { return plain }
         // A closed shape is the same wherever it starts and whichever way it goes round.
         var best = plain
@@ -101,6 +108,19 @@ public enum SampleShapes {
     }
     public static let tick = line([(0, 0.4), (0.35, 0), (1, 1)])
     public static let zed = line([(0, 1), (1, 1), (0, 0), (1, 0)])
+
+    /// Hands draw these two in many ways. A layout stores only the plain drawing; the others are added when comparing.
+    static func variants(of samples: [[Point]]) -> [[Point]] {
+        switch samples {
+        case [tick]: samples + ticks
+        case [zed]: samples + zeds
+        default: samples
+        }
+    }
+    private static let ticks = [0.15, 0.3, 0.45].flatMap { turn in [0.25, 0.5, 0.75].map { line([(0, $0), (turn, 0), (1, 1)]) } }
+    private static let zeds = [-0.2, 0, 0.2].flatMap { tilt in
+        [(-0.1, 0.8), (0, 1), (0, 1.25), (0.2, 0.8), (0.25, 1), (0.3, 1.25)].map { line([(0, 1 - tilt), (1, 1), ($0.0, 0), ($0.1, tilt)]) }
+    }
     public static let up = line([(0, 0), (0, 1)])
     public static let down = line([(0, 1), (0, 0)])
     public static let left = line([(1, 0.5), (0, 0.5)])

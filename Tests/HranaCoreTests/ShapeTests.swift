@@ -3,7 +3,7 @@ import Testing
 @testable import HranaCore
 
 private let all: [(id: String, samples: [[Point]])] = [
-    ("circle", [SampleShapes.circle]), ("tick", [SampleShapes.tick]), ("zed", [SampleShapes.zed]),
+    ("circle", [SampleShapes.circle]), ("tick", SampleShapes.variants(of: [SampleShapes.tick])), ("zed", SampleShapes.variants(of: [SampleShapes.zed])),
     ("up", [SampleShapes.up]), ("down", [SampleShapes.down]), ("left", [SampleShapes.left]),
     ("right", [SampleShapes.right]), ("caret", [SampleShapes.caret]), ("ell", [SampleShapes.ell]),
 ]
