@@ -110,11 +110,12 @@ public struct Action: Codable, Hashable, Sendable {
 }
 
 public enum SliderKind: String, Codable, CaseIterable, Sendable {
-    case none, volume, brightness, keyboardLight, scroll, zoom, tabs, desktops, undoRedo, custom
+    case none, volume, brightness, keyboardLight, seek, scroll, zoom, tabs, desktops, undoRedo, custom
     /// Smooth sliders have a level; the rest move in steps.
     public var stepSize: Double? {
         switch self {
         case .none, .volume, .brightness, .keyboardLight, .scroll: nil
+        case .seek: 0.06
         case .zoom, .undoRedo, .custom: 0.10
         case .tabs: 0.12
         case .desktops: 0.25
@@ -349,6 +350,9 @@ public struct Template: Identifiable, Sendable {
                  left: .zoom, right: .scroll, bottom: .tabs, .back, .forward, .reload, .newTab, .closeTab, .reopenTab),
         Template("Player", "music.note", for: ["com.apple.Music", "com.spotify.client", "com.apple.TV"],
                  left: .brightness, right: .volume, .previousTrack, .playPause, .nextTrack, .mute),
+        Template("Video", "play.rectangle",
+                 for: ["com.nuvio.media.desktop", "com.colliderli.iina", "org.videolan.vlc"],
+                 left: .brightness, right: .volume, bottom: .seek, .previousTrack, .playPause, .nextTrack, .mute, .fullScreen),
         Template("Finder", "folder", for: ["com.apple.finder"], left: .zoom, right: .scroll, bottom: .tabs,
                  .back, .forward, .newTab, .newWindow),
         Template("Documents", "text.cursor", for: ["com.apple.Notes", "com.apple.iWork.Pages", "com.microsoft.Word", "com.apple.TextEdit"],

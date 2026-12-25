@@ -18,9 +18,9 @@ Hold the right ⌘ key (or another modifier) and:
 
 The bottom edge can be a slider too. While you hold the key, the pointer stays where it is.
 
-- **Sliders** can change the volume, brightness, keyboard backlight, scroll, zoom, tabs, desktops, undo and redo, or run two actions you choose.
+- **Sliders** can change the volume, brightness, keyboard backlight, position in a video, scroll, zoom, tabs, desktops, undo and redo, or run two actions you choose.
 - **Buttons and shapes** can run about 40 actions: media, screenshots, tabs, windows, editing, any keyboard shortcut, text, an app, a file, a link or one of your Shortcuts.
-- **Each app can have its own layout.** There are templates for browsers, Finder, players, editors, terminals and more.
+- **Each app can have its own layout.** There are templates for browsers, Finder, music and video players, editors, terminals and more.
 - **Teach it your own shapes** by drawing them three times.
 - Layouts can be exported and imported.
 - English and Slovak.

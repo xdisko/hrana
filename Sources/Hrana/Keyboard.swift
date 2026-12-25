@@ -136,6 +136,13 @@ enum Keyboard {
 }
 
 extension Keyboard {
+    /// The arrows skip 5 or 10 seconds in nearly every player. VLC wants ⌥⌘ with them for 10 seconds.
+    static func seek(forward: Bool) {
+        let key = UInt16(forward ? kVK_RightArrow : kVK_LeftArrow)
+        let isVLC = NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "org.videolan.vlc"
+        press(key, isVLC ? [.maskCommand, .maskAlternate] : [])
+    }
+
     /// The keypad's + and − mean zoom on every layout, but some apps only know the main keys.
     static func zoom(in zoomIn: Bool) {
         if zoomIn {

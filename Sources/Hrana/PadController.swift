@@ -306,6 +306,7 @@ final class PadController {
         case .volume: runner.run(Action(forward ? .volumeUp : .volumeDown))
         case .brightness: runner.run(Action(forward ? .brightnessUp : .brightnessDown))
         case .keyboardLight: Keyboard.media(forward ? NX_KEYTYPE_ILLUMINATION_UP : NX_KEYTYPE_ILLUMINATION_DOWN)
+        case .seek: Keyboard.seek(forward: forward)
         case .zoom: Keyboard.zoom(in: forward)
         case .tabs: runner.run(Action(forward ? .nextTab : .previousTab))
         case .desktops: runner.run(Action(forward ? .desktopRight : .desktopLeft))

@@ -109,6 +109,13 @@ import Testing
         #expect(c.shapes(for: c.layout(for: "a")).count == 1)
     }
 
+    @Test func videoAppsSeekAlongTheBottom() throws {
+        let video = Template.suggested(for: "com.nuvio.media.desktop")!.layout
+        #expect(video.bottom.kind == .seek)
+        #expect(video.bottom.kind.stepSize != nil)
+        #expect(try JSONDecoder().decode(Layout.self, from: JSONEncoder().encode(video)).bottom.kind == .seek)
+    }
+
     @Test func templatesFitThePad() {
         for t in Template.all { #expect(t.layout.buttons.count <= Layout.maxButtons) }
         #expect(Set(Template.all.map(\.id)).count == Template.all.count)

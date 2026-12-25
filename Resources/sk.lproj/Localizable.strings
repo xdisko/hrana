@@ -159,6 +159,7 @@
 "Screenshot toolbar" = "Panel snímok obrazovky";
 "Scroll" = "Posúvanie";
 "Search (⌘Space)" = "Vyhľadávanie (⌘medzerník)";
+"Seek in a video" = "Posúvanie vo videu";
 "Select All" = "Označiť všetko";
 "Set up…" = "Nastaviť…";
 "Settings" = "Nastavenia";
@@ -204,6 +205,7 @@
 "Undo and redo" = "Späť a znova";
 "Use template" = "Použiť";
 "Use the template %@?" = "Použiť šablónu %@?";
+"Video" = "Video";
 "Volume" = "Hlasitosť";
 "Volume down" = "Tichšie";
 "Volume up" = "Hlasnejšie";

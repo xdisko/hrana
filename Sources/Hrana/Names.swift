@@ -94,6 +94,7 @@ extension SliderKind {
         case .volume: String(localized: "Volume")
         case .brightness: String(localized: "Brightness")
         case .keyboardLight: String(localized: "Keyboard backlight")
+        case .seek: String(localized: "Seek in a video")
         case .scroll: String(localized: "Scroll")
         case .zoom: String(localized: "Zoom")
         case .tabs: String(localized: "Switch tabs")
@@ -108,6 +109,7 @@ extension SliderKind {
         case .volume: "speaker.wave.2.fill"
         case .brightness: "sun.max.fill"
         case .keyboardLight: "light.max"
+        case .seek: "goforward"
         case .scroll: "arrow.up.and.down"
         case .zoom: "plus.magnifyingglass"
         case .tabs: "square.on.square"
